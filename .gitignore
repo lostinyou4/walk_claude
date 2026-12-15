@@ -1,0 +1,12 @@
+# local-only files, not part of the site
+실행.txt
+_backup/
+Firefly.png
+assets/raw/
+
+# editor / OS / Python leftovers
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+desktop.ini

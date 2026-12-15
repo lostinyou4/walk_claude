@@ -1,0 +1,347 @@
+/*
+VOICE   playful, warm, toy-shop calm — short Korean lines, English shout-words as section marks
+IDEA    a clay-figure diorama: characters stand on a tilted profile card like a toy on its base
+PICTURE canvas line-ups and scenes of the clay cast, always standing on a soft contact shadow
+COLOUR  sage-grey ground, charcoal ink, white cards; lavender from the beanie as the one accent, mustard spark
+TYPE    Outfit for the big Latin words, Pretendard for Korean; giant NOMAD. behind the cast
+LAYOUT  full-bleed hero → alternating bands to 1240px → dark sign-up band; stacks under 900 / 700px
+*/
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#e6e9e2,#151816);
+  --panel:light-dark(#f3f4ef,#1b1f1c);
+  --card:light-dark(#ffffff,#232825);
+  --card-edge:light-dark(#cdd4c9,#0e100f);
+  --ink:light-dark(#252726,#e9ece6);
+  --soft:light-dark(#5b625c,#a3aaa2);
+  --line:light-dark(#2527261c,#ffffff1c);
+  --accent:light-dark(#6f5b9a,#b3a1e2);
+  --mustard:light-dark(#d99a1e,#e6b450);
+  --big:light-dark(#ffffff,#1f2420);
+  --tone-1:light-dark(#d4dcd8,#232a27);
+  --tone-2:light-dark(#e4ddd1,#2c2924);
+  --tone-3:light-dark(#dcd6e5,#292630);
+  --loop:light-dark(#d6cee4,#28233a);
+  --loop-face:light-dark(#ebe6f2,#38314d);
+  --road-cap:light-dark(#a4a5a3,#4c4d4c);
+  --brick-1:light-dark(#dadcd7,#2a2e2b);
+  --brick-2:light-dark(#d3d6d0,#272b28);
+  --brick-3:light-dark(#dddad4,#2d2c29);
+  --brick-4:light-dark(#d1d4d2,#282b2c);
+  --dark:#121513;
+  --font:Outfit,"Pretendard Variable",Pretendard,system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --pad:max(5vw,20px);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+/* no scroll-behavior:smooth here: it upsets GSAP ScrollTrigger's measuring (feed pin); main.js makes in-page links glide */
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--font);overflow-x:clip;-webkit-font-smoothing:antialiased;word-break:keep-all}
+img,canvas,svg{display:block;max-width:100%}
+[hidden]{display:none!important}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3,p{margin:0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.skip{position:absolute;left:-9999px;top:8px;z-index:100;background:var(--card);padding:10px 16px;border-radius:999px}
+.skip:focus{left:12px}
+
+/* loader */
+#loader{display:none;position:fixed;inset:0;z-index:9999;background:var(--bg);color:var(--ink);place-items:center;transition:opacity .4s ease}
+.is-loading #loader{display:grid}
+.is-loading body{overflow:hidden}
+#loader.is-finished{opacity:0}
+.loader-box{display:grid;justify-items:center;gap:8px}
+#loader-walker{width:150px;height:150px}
+/* the progress line is as wide as #loader-walker, so it spans exactly where the road dashes run */
+.loader-bar{width:150px;height:2px;background:var(--line);overflow:hidden;border-radius:2px}
+#loader-progress{display:block;height:100%;background:var(--ink);transform:scaleX(.03);transform-origin:left;transition:transform .3s ease}
+
+/* confetti overlay: above the page, below the loader, never catches the pointer */
+#confetti{position:fixed;inset:0;z-index:60;width:100%;height:100%;pointer-events:none}
+
+/* header */
+.header{position:absolute;inset:0 0 auto;z-index:50;height:72px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 var(--pad)}
+.brand{text-decoration:none;font:700 26px/1 var(--font);letter-spacing:-.03em;display:flex;align-items:baseline;gap:2px}
+.brand>span,.hero-word span,.feed-head h2 span,.footer-brand span{color:var(--accent)}
+.brand small{font:500 12px/1 var(--font);letter-spacing:0;color:var(--soft);margin-left:12px}
+.header-nav{display:flex;gap:8px}
+.pill{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--card);text-decoration:none;font-weight:600;font-size:14px;box-shadow:0 4px 16px #2527260d;transition:background .2s,color .2s}
+.pill:hover{background:var(--ink);color:var(--bg)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+.dot-mustard{background:var(--mustard)}
+
+/* hero */
+.hero{position:relative;height:max(680px,100svh);overflow:hidden;isolation:isolate}
+.hero-catches{position:absolute;top:104px;left:var(--pad);z-index:3;min-height:3em}
+.hero-catch{position:absolute;white-space:nowrap;font:600 clamp(22px,2.5vw,34px)/1.35 var(--font);letter-spacing:-.03em;opacity:0;transform:translateY(10px);transition:opacity .7s ease,transform .7s ease}
+.hero-catch span{display:block}
+.hero-catch.is-active{opacity:1;transform:none}
+.hero-word{position:absolute;left:0;right:0;top:47%;z-index:0;margin:0;text-align:center;font:700 clamp(120px,25vw,430px)/.8 var(--font);letter-spacing:-.06em;color:var(--big);transform:translateY(calc(-50% + var(--word-shift,0px)));user-select:none;pointer-events:none}
+.hero-card{position:absolute;left:50%;bottom:112px;z-index:1;width:330px;height:196px;padding:26px;border-radius:18px;background:var(--card);color:var(--ink);transform:translateX(-50%) perspective(800px) rotateX(54deg);box-shadow:0 6px 0 var(--card-edge),0 22px 34px #2a33280f}
+.card-brand{display:block;font:700 22px/1 var(--font);letter-spacing:-.03em}
+.card-brand small{display:block;margin-top:7px;font:500 8px/1 var(--font);letter-spacing:.1em;color:var(--soft)}
+.card-rule{position:absolute;left:26px;bottom:32px;width:96px;height:1px;background:var(--line)}
+.card-code{position:absolute;right:22px;bottom:18px;width:72px;height:72px;color:var(--ink)}
+#hero-cast{position:absolute;left:0;right:0;bottom:148px;z-index:2;width:100%;height:calc(100% - 300px);min-height:380px;transform:translateY(var(--cast-shift,0px));touch-action:pan-y;cursor:grab;outline-offset:-6px}
+.hero-fallback{position:absolute;left:50%;bottom:150px;height:60%;transform:translateX(-50%);z-index:2}
+.hero-bottom{position:absolute;left:var(--pad);right:var(--pad);bottom:24px;z-index:4;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.hero-who{display:flex;align-items:center;gap:12px;padding:6px 20px 6px 6px;border-radius:999px;background:var(--card);box-shadow:0 8px 26px #2a332810;max-width:100%}
+.hero-who img{width:46px;height:46px;border-radius:50%;object-fit:cover;object-position:50% 4%;background:var(--tone-3);flex:none}
+.hero-who p{display:grid;line-height:1.3}
+.hero-who strong{font-size:15px}
+.hero-who span{font-size:13px;color:var(--soft)}
+.who-count{padding-left:14px;margin-left:4px;border-left:1px solid var(--line);text-align:center}
+.who-count b{font:700 17px/1.1 var(--font)}
+.hero-controls{display:flex;align-items:center;gap:8px}
+.round{width:44px;height:44px;border-radius:50%;border:0;background:var(--card);display:grid;place-items:center;box-shadow:0 6px 18px #2a33280f}
+.round svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.motion{min-width:84px;height:44px;border-radius:999px;border:1px solid var(--line);background:transparent;font:600 13px/1 var(--font);letter-spacing:.08em}
+.round:hover,.motion:hover{background:var(--ink);color:var(--bg)}
+
+/* shared section bits */
+.band{padding:clamp(72px,9vw,128px) var(--pad)}
+.band>*{max-width:1240px;margin-inline:auto}
+.label{font:600 15px/1 var(--font);color:var(--accent);margin-bottom:16px}
+h2{font:700 clamp(32px,4.2vw,52px)/1.2 var(--font);letter-spacing:-.035em;text-wrap:balance}
+h2>span{display:block}
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.visible{opacity:1;transform:none}
+.tone-1{background:var(--tone-1)}.tone-2{background:var(--tone-2)}.tone-3{background:var(--tone-3)}
+
+/* skate route: a slope at the foot of each alternating band; the skater jumps between them on #skate-fly,
+   which sits above the section backgrounds (z 1) but behind their content (z 2) */
+.has-slope{position:relative;padding-bottom:calc(clamp(184px,21.2vw,300px) + clamp(12px,2vw,28px))}
+.has-slope>:not(.slope){position:relative;z-index:2}
+.slope{position:absolute;bottom:0;width:clamp(240px,38vw,540px);height:clamp(184px,21.2vw,300px);pointer-events:none}
+.slope[data-side=left]{left:0}
+.slope[data-side=right]{right:0}
+/* The overlay sits inside .plans: .plans is sticky, and sticky always makes its own stacking layer, so an
+   overlay outside it would paint over all of plans' content. In there (z 1) it still paints above every section
+   background and below all content (z 2) and the marquee + join sheet (z 3).
+   max-width/margin undo .band>* (a 1240px centred column), which would squeeze the overlay off the screen grid. */
+#skate-fly{position:fixed;inset:0;z-index:1;width:100%;height:100%;max-width:none;margin:0;pointer-events:none}
+
+/* intro + follow */
+.intro{background:var(--bg)}
+.intro-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:6%;align-items:center}
+.intro-copy h2{margin-bottom:28px}
+.intro-copy p{color:var(--soft);font-size:17px}
+.intro-note{margin:22px 0 30px}
+/* highlighter strokes: a translucent lavender band sitting low on the words, drawn left to right one after
+   another once the intro block has finished fading in (the fade is .9s) */
+.hl{--hl:color-mix(in srgb,var(--accent) 30%,transparent);color:var(--ink);background:linear-gradient(transparent 58%,var(--hl) 58% 96%,transparent 96%) 0 0/0% 100% no-repeat;transition:background-size .8s cubic-bezier(.65,0,.35,1)}
+.intro-grid.visible .hl{background-size:100% 100%}
+.intro-grid.visible .hl:nth-of-type(1){transition-delay:.9s}
+.intro-grid.visible .hl:nth-of-type(2){transition-delay:1.45s}
+.intro-grid.visible .hl:nth-of-type(3){transition-delay:2s}
+html:not(.js) .hl{background-size:100% 100%}
+.pill-white{background:var(--card)}
+.intro-visual{position:relative;height:clamp(400px,44vw,560px);border-radius:28px;background:var(--panel)}
+.intro-visual canvas{position:absolute;inset:0;width:100%;height:100%}
+.transform{margin-top:clamp(96px,11vw,150px);text-align:center}
+.transform-head{margin-bottom:44px}
+.reveal-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.reveal-window{position:relative;aspect-ratio:3/4;border-radius:24px;overflow:hidden}
+.reveal-window canvas{position:absolute;inset:0;width:100%;height:100%}
+/* phone slider hint (see the 700px block): the → arrow reveal.js puts on the right fade */
+.reveal-rail{position:relative}
+.reveal-arrow{display:none;position:absolute;top:calc(50% - 4px);z-index:2;width:40px;height:40px;translate:0 -50%;border:0;border-radius:50%;background:var(--card);color:var(--ink);place-items:center;box-shadow:0 6px 18px #2a33281f}
+.reveal-arrow.next{right:12px}
+.reveal-arrow svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@keyframes nudge{50%{translate:4px 0}}
+.replay{margin:30px auto 0;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:transparent;font-weight:600;font-size:14px}
+.replay svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.replay:hover{background:var(--card)}
+
+/* feed demo */
+.feed{background:var(--panel)}
+.feed-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:56px}
+.feed-head h2{font-size:clamp(46px,7vw,100px);line-height:.95;letter-spacing:-.05em}
+.feed-head h2>span{display:inline}
+.feed-head p{color:var(--soft);font-size:17px;text-align:right}
+.feed-layout{display:grid;grid-template-columns:200px minmax(0,1fr);gap:40px;align-items:center}
+.feed-tabs{display:grid;gap:8px}
+.feed-tabs button{display:grid;grid-template-columns:30px 1fr;align-items:baseline;row-gap:2px;padding:14px 0;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;color:var(--soft);transition:color .2s}
+.feed-tabs span{font:500 13px/1 var(--font)}
+.feed-tabs strong{font:700 30px/1 var(--font);letter-spacing:-.03em}
+.feed-tabs small{grid-column:2;font-size:13px}
+.feed-tabs [aria-selected=true]{color:var(--ink);border-bottom-color:var(--accent)}
+.feed-tabs [aria-selected=true] span{color:var(--accent)}
+.feed-tabs button:hover{color:var(--ink)}
+.feed-stage{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:10px}
+.arrow{width:44px;height:88px;border:0;background:none;color:var(--soft);display:grid;place-items:center}
+.arrow svg{width:16px;height:44px;fill:none;stroke:currentColor;stroke-width:1.4}
+.arrow:hover{color:var(--ink)}
+.feed-panel{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:560px;border-radius:28px;background:var(--card);overflow:hidden;isolation:isolate}
+.feed-copy{position:relative;z-index:1;padding:clamp(28px,4vw,52px);align-self:start}
+#feed-kicker{font:600 14px/1 var(--font);color:var(--accent);margin-bottom:22px}
+#feed-title{font:700 clamp(26px,2.6vw,35px)/1.4 var(--font);letter-spacing:-.035em;margin-bottom:20px}
+#feed-title span{display:block}
+#feed-text{color:var(--soft)}
+.feed-word{position:absolute;left:clamp(20px,3vw,40px);bottom:-.14em;z-index:0;font:700 clamp(84px,12vw,190px)/1 var(--font);letter-spacing:-.06em;color:var(--bg);pointer-events:none}
+/* the scene fills the right half of the panel, out of the flow: in the flow its natural size (the pixel size that
+   NM.fit sets from its box) fed back into the row height, so every re-fit grew the panel a little */
+#feed-canvas{position:absolute;top:0;right:0;z-index:1;width:50%;height:100%}
+.feed-copy,#feed-canvas,.feed-word{transition:opacity .2s ease,transform .2s ease}
+.switching .feed-copy,.switching #feed-canvas,.switching .feed-word{opacity:0;transform:translateY(8px)}
+
+/* process */
+.process{background:var(--bg)}
+.process-head{margin-bottom:48px}
+.steps{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.steps li{display:grid;gap:8px;align-content:start}
+.step-pic{position:relative;height:300px;border-radius:22px;overflow:hidden;margin-bottom:14px}
+.step-pic img{position:absolute;left:50%;bottom:4%;height:90%;width:auto;max-width:none;transform:translateX(-50%)}
+.step-pic .pic-photo{filter:grayscale(.8) blur(2px) contrast(1.05)}
+.steps b{font:600 13px/1 var(--font);color:var(--accent)}
+.steps h3{font-size:22px;letter-spacing:-.03em}
+.steps p{color:var(--soft);font-size:15px}
+
+/* plans + faq */
+/* footer effect: plans stops once its bottom meets the bottom of the screen, and the marquee + join sheet
+   (z-index 3) scrolls up over it. --plans-h is its height, measured in main.js (CSS can't read it for top). */
+.plans{background:var(--panel);position:sticky;top:calc(100vh - var(--plans-h,100vh));top:calc(100dvh - var(--plans-h,100dvh))}
+.plans-head{margin-bottom:44px}
+.plan-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.plan{position:relative;padding:34px;border-radius:24px;background:var(--card);border:2px solid transparent}
+.plan-main{border-color:var(--accent)}
+.plan-tag{position:absolute;top:-14px;left:30px;padding:4px 12px;border-radius:999px;background:var(--accent);color:#fff;font-size:12px;font-weight:600}
+.plan h3{font:600 18px/1 var(--font);color:var(--soft);margin-bottom:12px}
+.price{font:700 36px/1.1 var(--font);letter-spacing:-.03em;margin-bottom:22px;white-space:nowrap}
+.price small{font-size:15px;font-weight:500;color:var(--soft)}
+.plan ul{list-style:none;margin:0;padding:20px 0 0;border-top:1px solid var(--line);display:grid;gap:10px}
+.plan li{padding-left:24px;position:relative;font-size:15px}
+.plan li::before{content:"";position:absolute;left:2px;top:.55em;width:10px;height:6px;border-left:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(-45deg)}
+.faq{display:grid;grid-template-columns:.6fr 2.4fr;gap:5%;margin-top:clamp(72px,8vw,110px)}
+.faq-title{font-size:clamp(36px,4vw,52px)}
+.faq-list{background:var(--card);border-radius:24px;padding:8px 30px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:last-child{border-bottom:0}
+.faq summary{list-style:none;cursor:pointer;padding:22px 36px 22px 0;font-weight:600;font-size:17px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";position:absolute;right:4px;top:50%;width:12px;height:12px;margin-top:-6px;background:linear-gradient(var(--ink),var(--ink)) center/12px 2px no-repeat,linear-gradient(var(--ink),var(--ink)) center/2px 12px no-repeat;transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 22px;color:var(--soft)}
+
+/* marquee */
+.loop{position:relative;z-index:3;background:var(--loop);padding:clamp(40px,6vw,72px) 0;overflow:hidden;box-shadow:0 -10px 40px #0000000d}
+.loop-track{display:flex;width:max-content;animation:loop 46s linear infinite}
+.loop-group{display:flex}
+.loop-item{display:flex;align-items:center;gap:clamp(16px,2vw,28px);padding-right:clamp(28px,3vw,48px)}
+.loop-word{font:700 clamp(46px,7vw,100px)/1 var(--font);letter-spacing:-.05em;white-space:nowrap}
+.loop-face{height:clamp(84px,10vw,140px);width:auto;border-radius:50% 50% 46% 46%;background:var(--loop-face)}
+.loop-item:nth-child(even) .loop-word{color:var(--accent)}
+.motion-off .loop-track{animation-play-state:paused}
+@keyframes loop{to{transform:translateX(-50%)}}
+
+/* join (always dark); with the marquee it is the sheet that slides up over the pinned plans section */
+.join{position:relative;z-index:3;background:var(--dark);color:#eef0ea;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:8%;padding-inline:max(var(--pad),calc((100% - 1240px) / 2))}
+.join>*{max-width:none;margin:0}
+.join .label{color:#c3b5ec}
+.join-copy>p:not(.label){color:#aab2a7;margin:22px 0 34px}
+.join-art{--h:clamp(300px,34vw,440px);position:relative;height:var(--h);border-radius:24px;overflow:hidden;background:#e4ddd1}
+.join-art img{position:absolute;left:50%;bottom:-2%;height:96%;width:auto;max-width:none;transform:translateX(-50%)}
+.chip{position:absolute;padding:8px 14px;border-radius:999px;background:#fff;color:#252726;font-size:14px;font-weight:600;box-shadow:0 8px 20px #0000001a}
+/* chips are placed from the centre line, in units of the box height (the picture scales with the height, not the width),
+   so they stay just beside the two characters at every width instead of sticking to the box edges */
+.chip-a{right:calc(50% + var(--h) * .28);top:12%;background:#6f5b9a;color:#fff}
+.chip-b{left:calc(50% + var(--h) * .3);top:24%}
+.join-box{align-self:center}
+.join-box form{display:grid;gap:18px}
+.join-box label{display:grid;gap:8px;font-size:14px;font-weight:600;color:#cfd5cc}
+.join-box input:not([type=radio]),.join-box textarea{width:100%;font:16px/1.5 var(--font);padding:13px 16px;border-radius:12px;border:1px solid #ffffff26;background:#1c211e;color:#fff;resize:vertical}
+.join-box input::placeholder,.join-box textarea::placeholder{color:#7d867c}
+.join-box input:focus-visible,.join-box textarea:focus-visible{outline:2px solid #c3b5ec;outline-offset:1px}
+.join-box fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.join-box legend{font-size:14px;font-weight:600;color:#cfd5cc;margin-bottom:8px;padding:0}
+.choice{display:inline-flex!important;align-items:center;gap:8px!important;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #ffffff26;cursor:pointer;color:#eef0ea!important;font-weight:500!important}
+.choice input{accent-color:#c3b5ec;width:16px;height:16px;margin:0}
+.choice:has(input:checked){background:#ffffff14;border-color:#c3b5ec}
+.submit,.ghost{min-height:52px;padding:0 28px;border-radius:999px;font-weight:700;font-size:16px}
+.submit{border:0;background:#fff;color:#1d221f}
+.submit:hover{background:#c3b5ec}
+.ghost{border:1px solid #ffffff40;background:transparent;color:#fff}
+.join-box h3{font:700 26px/1.3 var(--font);letter-spacing:-.03em;margin-bottom:22px}
+.join-box dl{display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px 16px;margin:0 0 28px;padding:22px;border-radius:16px;background:#1c211e}
+.join-box dt{color:#8f988d}
+.join-box dd{margin:0;overflow-wrap:anywhere}
+.join-actions{display:flex;flex-wrap:wrap;gap:10px}
+#join-done p{color:#aab2a7;margin-bottom:24px}
+
+.footer{background:var(--dark);color:#8f988d;border-top:1px solid #ffffff12;padding:36px var(--pad) 44px;display:grid;gap:6px;font-size:14px}
+.footer-brand{font:700 28px/1 var(--font);letter-spacing:-.03em;color:#fff;margin-bottom:8px}
+
+/* narrow layouts */
+@media (max-width:900px){
+  .intro-grid,.feed-layout,.join,.faq{grid-template-columns:minmax(0,1fr)}
+  .intro-visual{order:-1;margin-bottom:36px}
+  .intro-grid{gap:0}
+  .feed-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .feed-tabs button{grid-template-columns:1fr;padding:12px 0}
+  .feed-tabs small{grid-column:1}
+  .feed-tabs strong{font-size:22px}
+  .plan-grid,.steps{grid-template-columns:minmax(0,1fr)}
+  .plan-grid{gap:28px}
+  .step-pic{height:260px}
+  .faq{gap:24px}
+  .join{gap:48px}
+}
+@media (max-width:700px){
+  .brand small,.feed-head p,.intro-copy br{display:none}
+  .header{height:64px}
+  .pill{padding:0 14px;font-size:13px}
+  .header-nav .pill:first-child{display:none}
+  /* the cast is drawn at most 400px tall, standing on the card near the bottom, so on taller phones the extra
+     height piled up between the catch copy and the cast. --rise lifts the cast and its card by 3/4 of the height
+     past 760px (at most 150px), so the gap stays about the same on every phone. */
+  .hero{height:max(640px,100svh);--rise:clamp(0px,(100svh - 760px) * .75,150px)}
+  .hero-catches{top:86px}
+  .hero-word{top:44%;font-size:31vw}
+  .hero-card{width:240px;height:150px;padding:18px;bottom:calc(112px + var(--rise))}
+  .card-brand{font-size:17px}
+  .card-code{width:54px;height:54px}
+  #hero-cast{bottom:calc(136px + var(--rise));height:calc(100% - 260px - var(--rise));min-height:340px}
+  /* sections sit a little closer: top padding 72 → 56px (the bottom of a slope section is the skater's slope) */
+  .band{padding-top:56px}
+  .band:not(.has-slope){padding-bottom:56px}
+  .hero-who{padding-right:14px}
+  .hero-who [data-k=bio]{display:none}
+  .hero-controls .round{display:none}
+  /* the row is a sideways slider, edge to edge, each card stopping in the middle (the first and last at the edges).
+     Wherever more cards wait, that edge fades (::before left, ::after right) and an arrow sits on it. How strong
+     each side is follows the scroll itself (--before / --after, 0–1, set by reveal.js): it thins out over the last
+     48px before that end and is gone exactly when the end is reached. ARROW = false in reveal.js keeps the fades
+     alone. --shade is the fade's colour: var(--bg) makes the cards look like they fade out (transparent);
+     light-dark(#00000033,#00000099) makes it a dark shade instead. */
+  .reveal-rail{margin-inline:calc(var(--pad) * -1);--shade:var(--bg)}
+  .reveal-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:8px;padding-inline:var(--pad);scroll-padding-inline:var(--pad)}
+  .reveal-window{flex:0 0 72%;scroll-snap-align:center}
+  .reveal-rail::before,.reveal-rail::after{content:'';position:absolute;top:0;bottom:8px;z-index:1;width:56px;pointer-events:none}
+  .reveal-rail::before{left:0;opacity:var(--before,0);background:linear-gradient(to right,var(--shade),transparent)}
+  .reveal-rail::after{right:0;opacity:var(--after,1);background:linear-gradient(to left,var(--shade),transparent)}
+  .reveal-arrow{display:grid}
+  .reveal-arrow.next{opacity:var(--after,1)}
+  .seen .reveal-arrow.next svg{animation:nudge 1.2s ease-in-out .5s 2}   /* right and back, twice, when the row first shows */
+  .swiped .reveal-arrow.next{opacity:0;transition:opacity .3s}           /* swiped by hand once: gone until a reload */
+  .feed-stage{grid-template-columns:minmax(0,1fr)}
+  .arrow{display:none}
+  .feed-panel{grid-template-columns:minmax(0,1fr);min-height:0}
+  #feed-canvas{position:relative;width:100%;height:380px}
+  .feed-word{font-size:30vw}
+  .faq-list{padding:4px 20px}
+}
+/* phones: no room beside the characters, so the tags sit as a pair above their heads */
+@media (max-width:480px){
+  .join-art{--h:340px}
+  .join-art img{height:80%}
+  .chip-a,.chip-b{top:16px}
+  .chip-a{right:calc(50% + 4px)}
+  .chip-b{left:calc(50% + 4px)}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;animation:none!important}
+  .js .reveal{opacity:1;transform:none}
+  .plans{position:relative}
+}

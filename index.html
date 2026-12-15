@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOMAD.</title>
+<meta name="claude:search" content="A concept landing page for NOMAD., a social network where a clay-figure avatar that looks like you walks around your profile, posts for you and greets new friends. Canvas animations show a sliding line-up of characters, two avatars following each other, a selfie turning into a character, and feed scenes that change as you scroll; a skateboarding character rides a slope at the foot of each section and jumps to the next one as you scroll; clicking anywhere bursts confetti. Sage-green, playful clay-toy style, in Korean; like a product launch site for an avatar SNS app.">
+<meta name="description" content="나를 닮은 클레이 캐릭터가 대신 걷고, 올리고, 인사하는 SNS — NOMAD. 컨셉 데모 페이지.">
+<meta name="theme-color" content="#e6e9e2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%236f5b9a'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='700' font-size='19' text-anchor='middle' fill='%23fff'%3EN%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="css/style.css">
+<script>document.documentElement.classList.add('js','is-loading');setTimeout(function(){document.documentElement.classList.remove('is-loading')},10000);</script>
+</head>
+<body>
+<div id="loader" role="status" aria-label="캐릭터를 불러오는 중">
+  <div class="loader-box">
+    <canvas id="loader-walker" width="300" height="300" aria-hidden="true"></canvas>
+    <div class="loader-bar" aria-hidden="true"><span id="loader-progress"></span></div>
+  </div>
+</div>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="header">
+  <a class="brand" href="#top">NOMAD<span>.</span><small>나를 닮은 캐릭터가 걷는 SNS</small></a>
+  <nav class="header-nav" aria-label="바로가기">
+    <a class="pill" href="#feed"><i class="dot dot-mustard" aria-hidden="true"></i>미리 둘러보기</a>
+    <a class="pill" href="#join"><i class="dot" aria-hidden="true"></i>사전 신청하기</a>
+  </nav>
+</header>
+
+<main id="main">
+  <!-- HERO ------------------------------------------------------------------>
+  <section class="hero" id="top">
+    <div class="hero-catches" aria-label="피드를 넘기지 말고, 같이 걸어요. 나를 닮은 캐릭터가, 먼저 인사해요.">
+      <p class="hero-catch is-active" aria-hidden="true"><span>피드를 넘기지 말고,</span><span>같이 걸어요.</span></p>
+      <p class="hero-catch" aria-hidden="true"><span>나를 닮은 캐릭터가,</span><span>먼저 인사해요.</span></p>
+    </div>
+    <h1 class="hero-word">NOMAD<span>.</span></h1>
+    <div class="hero-card" aria-hidden="true">
+      <span class="card-brand">NOMAD.<small>WALK, POST, SAY HELLO.</small></span>
+      <span class="card-rule"></span>
+      <svg class="card-code" viewBox="0 0 21 21" shape-rendering="crispEdges">
+        <path fill="currentColor" d="M0 0h7v7H0zM1 1v5h5V1zM2 2h3v3H2zM14 0h7v7h-7zm1 1v5h5V1zm1 1h3v3h-3zM0 14h7v7H0zm1 1v5h5v-5zm1 1h3v3H2zM8 0h2v2H8zm3 1h2v3h-2zM8 3h2v2H8zm0 4h3v2H8zm4-1h2v3h-2zM0 8h2v2H0zm3 0h3v2H3zM15 8h3v2h-3zm4 0h2v3h-2zM8 10h2v2H8zm3 0h3v2h-3zm5 1h2v2h-2zM9 13h3v2H9zm4 0h2v3h-2zm3 2h3v2h-3zm-8 2h2v4H8zm3 1h3v2h-3zm7 0h3v3h-3zm-3 2h2v1h-2z"/>
+      </svg>
+    </div>
+    <canvas id="hero-cast" tabindex="0" role="img" aria-label="클레이 캐릭터 다섯 명이 옆으로 자리를 바꾸는 행렬"></canvas>
+    <img class="hero-fallback" src="assets/nomad-boy.webp" alt="스케이트보드를 든 클레이 캐릭터" hidden>
+    <div class="hero-bottom">
+      <div class="hero-who" id="hero-who" aria-live="polite">
+        <img src="assets/nomad-boy.webp" alt="" width="44" height="44">
+        <p><strong data-k="handle">@nomad.walker</strong><span data-k="bio">보드 타고 출근하는 산책러</span></p>
+        <p class="who-count"><b data-k="followers">3.8k</b><span>팔로워</span></p>
+      </div>
+      <div class="hero-controls">
+        <button class="round" id="cast-prev" type="button" aria-label="이전 캐릭터"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg></button>
+        <button class="motion" id="motion-toggle" type="button" aria-pressed="false">PAUSE</button>
+        <button class="round" id="cast-next" type="button" aria-label="다음 캐릭터"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTRO + FOLLOW -------------------------------------------------------->
+  <section class="intro band has-slope" id="intro">
+    <div class="intro-grid reveal">
+      <div class="intro-copy">
+        <p class="label">BEYOND THE FEED.</p>
+        <h2><span>스크롤 말고,</span><span>산책처럼.</span></h2>
+        <p>사진과 글만 쌓이는 피드 대신, <span class="hl">나를 닮은 캐릭터가 걸어 다니는 프로필</span>. <br>친구의 캐릭터와 마주치면 인사하고, 마음이 맞으면 <span class="hl">그 자리에서 맞팔로우</span>. <br>오늘 무엇을 했는지, 요즘 무엇을 좋아하는지 <span class="hl">캐릭터가 대신 이야기해 줘요</span>.</p>
+        <p class="intro-note">프로필 링크 하나면 충분해요. <br>다른 SNS 소개란에 붙여 두면, 나를 찾아온 사람에게 캐릭터가 먼저 인사합니다.</p>
+        <a class="pill pill-white" href="#feed"><i class="dot" aria-hidden="true"></i>피드 미리 보기</a>
+      </div>
+      <div class="intro-visual">
+        <canvas id="follow" role="img" aria-label="두 캐릭터가 걸어와 인사하고, 프로필 카드와 하트를 주고받은 뒤 서로 팔로우하는 애니메이션"></canvas>
+      </div>
+    </div>
+
+    <div class="transform" id="other-me">
+      <div class="transform-head reveal">
+        <p class="label">HELLO, OTHER ME.</p>
+        <h2><span>셀카 한 장이,</span><span>캐릭터가 된다.</span></h2>
+      </div>
+      <!-- phones: the row slides sideways; its right edge fades out and an arrow sits there until the last card (reveal.js) -->
+      <div class="reveal-rail">
+        <div class="reveal-row">
+          <div class="reveal-window tone-1"><canvas data-figure="cast-2" role="img" aria-label="흐릿한 셀카가 안경 쓴 청년 클레이 캐릭터로 바뀌는 장면"></canvas></div>
+          <div class="reveal-window tone-2"><canvas data-figure="nomad-boy" role="img" aria-label="흐릿한 셀카가 비니를 쓴 소년 클레이 캐릭터로 바뀌는 장면"></canvas></div>
+          <div class="reveal-window tone-3"><canvas data-figure="cast-3" role="img" aria-label="흐릿한 셀카가 곱슬머리 소녀 클레이 캐릭터로 바뀌는 장면"></canvas></div>
+        </div>
+      </div>
+      <button class="replay" id="reveal-replay" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10a8 8 0 0 0-14-3L3 10M3 4v6h6M4 14a8 8 0 0 0 14 3l3-3M21 20v-6h-6"/></svg>다시 보기</button>
+    </div>
+    <canvas class="slope" data-side="left" aria-hidden="true"></canvas>
+  </section>
+
+  <!-- FEED DEMO ------------------------------------------------------------->
+  <section class="feed band has-slope" id="feed">
+    <!-- heading + tabs + stage: held still together while the scenes scroll by (PC / tablet, see feed-demo.js) -->
+    <div class="feed-pin">
+      <div class="feed-head reveal">
+        <h2>THIS IS<br>YOUR FEED<span>.</span></h2>
+        <p>올리는 것도, 노는 것도, 인사도.<br>걷는 내가 대신 보여줘요.</p>
+      </div>
+      <div class="feed-layout">
+        <div class="feed-tabs reveal" role="tablist" aria-label="피드 장면">
+          <button role="tab" id="tab-post" data-scene="post" aria-controls="feed-panel" aria-selected="true"><span>01</span><strong>POST</strong><small>게시물</small></button>
+          <button role="tab" id="tab-life" data-scene="life" aria-controls="feed-panel" aria-selected="false" tabindex="-1"><span>02</span><strong>LIFE</strong><small>일상</small></button>
+          <button role="tab" id="tab-hello" data-scene="hello" aria-controls="feed-panel" aria-selected="false" tabindex="-1"><span>03</span><strong>HELLO</strong><small>인사</small></button>
+        </div>
+        <div class="feed-stage reveal">
+          <button class="arrow" id="feed-prev" type="button" aria-label="이전 장면" aria-controls="feed-panel"><svg viewBox="0 0 28 76" aria-hidden="true"><path d="M24 4 5 38l19 34"/></svg></button>
+          <div class="feed-panel" id="feed-panel" role="tabpanel" aria-labelledby="tab-post" data-state="post">
+            <div class="feed-copy" aria-live="polite">
+              <p id="feed-kicker">01 / POST</p>
+              <h3 id="feed-title"><span>「오늘의 나」를,</span><span>캐릭터가 대신 올려요.</span></h3>
+              <p id="feed-text">셀카 대신 캐릭터 컷으로. 얼굴을 다 보여주지 않아도 나다운 순간을 피드에 남길 수 있어요.</p>
+            </div>
+            <span class="feed-word" id="feed-word" aria-hidden="true">POST.</span>
+            <canvas id="feed-canvas" role="img" aria-label="휴대폰으로 셀카를 찍는 클레이 캐릭터와 올라가는 하트"></canvas>
+          </div>
+          <button class="arrow" id="feed-next" type="button" aria-label="다음 장면" aria-controls="feed-panel"><svg viewBox="0 0 28 76" aria-hidden="true"><path d="m4 4 19 34L4 72"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <canvas class="slope" data-side="right" aria-hidden="true"></canvas>
+  </section>
+
+  <!-- PROCESS --------------------------------------------------------------->
+  <section class="process band has-slope" id="process">
+    <div class="process-head reveal">
+      <p class="label">HOW IT WORKS.</p>
+      <h2><span>셀카 한 장과</span><span>몇 가지 질문만.</span></h2>
+    </div>
+    <ol class="steps reveal">
+      <li>
+        <div class="step-pic tone-1"><img src="assets/cast-1.webp" alt="" loading="lazy" class="pic-photo"></div>
+        <b>STEP 1</b>
+        <h3>셀카 올리기</h3>
+        <p>정면 사진 1~3장과 좋아하는 것 몇 가지를 알려주세요. 얼굴 공개가 싫다면 헤어와 옷 스타일만 골라도 돼요.</p>
+      </li>
+      <li>
+        <div class="step-pic tone-2"><img src="assets/nomad-boy.webp" alt="" loading="lazy"></div>
+        <b>STEP 2</b>
+        <h3>캐릭터 받기</h3>
+        <p>나를 닮은 클레이 캐릭터가 완성돼요. 옷, 모자, 소품은 계절마다 언제든 갈아입힐 수 있어요.</p>
+      </li>
+      <li>
+        <div class="step-pic tone-3"><img src="assets/boy-skate.webp" alt="" loading="lazy"></div>
+        <b>STEP 3</b>
+        <h3>산책 시작</h3>
+        <p>프로필 링크를 공유하면 친구의 피드 위를 캐릭터가 걸어 다니며 인사해요. 맞팔은 마주친 그 자리에서.</p>
+      </li>
+    </ol>
+    <canvas class="slope" data-side="left" aria-hidden="true"></canvas>
+  </section>
+
+  <!-- PLANS + FAQ ----------------------------------------------------------->
+  <section class="plans band has-slope" id="plans">
+    <div class="plans-head reveal">
+      <p class="label">PLAN.</p>
+      <h2>가볍게 시작하고,<br>필요할 때 꾸며요.</h2>
+    </div>
+    <div class="plan-grid reveal">
+      <article class="plan">
+        <h3>Free</h3>
+        <p class="price">0원</p>
+        <ul><li>캐릭터 1개</li><li>기본 포즈 6종</li><li>피드 게시 무제한</li><li>맞팔 카드 기본형</li></ul>
+      </article>
+      <article class="plan plan-main">
+        <p class="plan-tag">가장 많이 골라요</p>
+        <h3>Plus</h3>
+        <p class="price">4,900원<small>/월</small></p>
+        <ul><li>포즈·의상 무제한</li><li>움직이는 프로필 배경</li><li>맞팔 카드 꾸미기</li><li>캐릭터 2개까지</li></ul>
+      </article>
+      <article class="plan">
+        <h3>Creator</h3>
+        <p class="price">12,900원<small>/월</small></p>
+        <ul><li>Plus의 모든 기능</li><li>방문·팔로우 통계</li><li>캐릭터 숏폼 영상 월 4편</li><li>브랜드 협업 배지</li></ul>
+      </article>
+    </div>
+    <div class="faq reveal">
+      <h2 class="faq-title">Q&amp;A</h2>
+      <div class="faq-list">
+        <details><summary>얼굴을 공개하지 않고도 만들 수 있나요?</summary><p>네. 사진 대신 얼굴형, 헤어, 옷 스타일을 골라 만들 수 있어요. 캐릭터만 보여주고 실제 얼굴은 어디에도 올라가지 않아요.</p></details>
+        <details><summary>올린 셀카는 어떻게 되나요?</summary><p>캐릭터를 만드는 데에만 쓰고, 캐릭터가 완성되면 원본 사진은 삭제돼요. 다시 만들고 싶을 땐 새로 올리면 돼요.</p></details>
+        <details><summary>다른 SNS에도 공유할 수 있나요?</summary><p>프로필 링크와 캐릭터 이미지·짧은 영상을 내려받아 어디든 올릴 수 있어요. 링크를 누르면 캐릭터가 걸어 나와 인사해요.</p></details>
+        <details><summary>친구 캐릭터와는 어떻게 만나요?</summary><p>서로의 프로필을 지나가면 캐릭터끼리 마주쳐요. 인사를 주고받고, 원하면 맞팔 카드를 교환하면 끝이에요.</p></details>
+      </div>
+    </div>
+    <canvas class="slope" data-side="right" data-fill="ground" aria-hidden="true"></canvas>
+    <!-- the skater's jump overlay lives here, see #skate-fly in style.css -->
+    <canvas id="skate-fly" aria-hidden="true"></canvas>
+  </section>
+
+  <section class="loop" aria-label="NOMAD. 캐릭터들의 얼굴이 흘러가는 띠">
+    <div class="loop-track" aria-hidden="true"></div>
+  </section>
+
+  <!-- JOIN ------------------------------------------------------------------>
+  <section class="join band" id="join">
+    <div class="join-copy reveal">
+      <p class="label">MAKE YOUR FIRST HELLO.</p>
+      <h2><span>첫 인사를,</span><span>오래 남기세요.</span></h2>
+      <p>정식 오픈 전에 먼저 캐릭터를 만들어 볼 분을 찾고 있어요.</p>
+      <div class="join-art tone-2">
+        <img src="assets/friends.webp" alt="주먹을 맞대며 인사하는 두 클레이 캐릭터" loading="lazy">
+        <span class="chip chip-a">✓ 맞팔 완료</span>
+        <span class="chip chip-b">♥ 312</span>
+      </div>
+    </div>
+    <div class="join-box reveal">
+      <form id="join-form" novalidate>
+        <label>닉네임<input name="nick" required autocomplete="nickname" placeholder="예: 산책하는 민아"></label>
+        <label>이메일<input name="email" type="email" required autocomplete="email" placeholder="name@example.com"></label>
+        <fieldset>
+          <legend>어떻게 쓰고 싶나요?</legend>
+          <label class="choice"><input type="radio" name="use" value="개인 계정">개인 계정</label>
+          <label class="choice"><input type="radio" name="use" value="크리에이터">크리에이터</label>
+          <label class="choice"><input type="radio" name="use" value="브랜드·가게">브랜드·가게</label>
+        </fieldset>
+        <label>한마디<textarea name="note" rows="4" placeholder="만들고 싶은 캐릭터를 자유롭게 적어 주세요"></textarea></label>
+        <button class="submit" type="submit">입력 내용 확인</button>
+      </form>
+      <div id="join-confirm" hidden>
+        <h3 tabindex="-1">이대로 신청할까요?</h3>
+        <dl></dl>
+        <div class="join-actions">
+          <button type="button" class="ghost" id="join-edit">수정하기</button>
+          <button type="button" class="submit" id="join-send">사전 신청하기</button>
+        </div>
+      </div>
+      <div id="join-done" hidden>
+        <h3 tabindex="-1">고마워요, 반가워요!</h3>
+        <p>이 페이지는 컨셉 데모라서 입력하신 내용은 어디에도 전송되지 않았어요.</p>
+        <button type="button" class="ghost" id="join-again">처음으로</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <p class="footer-brand">NOMAD<span>.</span></p>
+  <p>나를 닮은 캐릭터가 걷는 SNS — 컨셉 데모 페이지입니다. 계정 이름, 팔로워 수, 요금은 모두 예시예요.</p>
+  <p>© 2026 NOMAD.</p>
+</footer>
+
+<script src="assets/manifest.js"></script>
+<script src="js/core.js"></script>
+<script src="js/loader.js"></script>
+<script src="js/hero-cast.js"></script>
+<script src="js/follow.js"></script>
+<script src="js/reveal.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="js/feed-demo.js"></script>
+<script src="js/main.js"></script>
+<script src="js/skate-route.js"></script>
+<script src="js/confetti.js"></script>
+</body>
+</html>
