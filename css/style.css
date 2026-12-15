@@ -290,6 +290,9 @@ html:not(.js) .hl{background-size:100% 100%}
 }
 @media (max-width:700px){
   .brand small,.feed-head p,.intro-copy br{display:none}
+  /* the header scrolls away with the hero (it isn't sticky), so #feed / #join land flush with the top of the screen
+     instead of 80px short of it, which showed a strip of the section before */
+  html{scroll-padding-top:0}
   .header{height:64px}
   .pill{padding:0 14px;font-size:13px}
   .header-nav .pill:first-child{display:none}

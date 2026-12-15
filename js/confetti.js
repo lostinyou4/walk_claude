@@ -1,4 +1,4 @@
-/* Click anywhere: a burst of confetti (paper, dots and a few hearts) on a full-screen overlay canvas.
+/* Click anywhere but a control (link, button, form field): a burst of confetti (paper, dots and a few hearts) on a full-screen overlay canvas.
    The canvas ignores the pointer, so everything underneath still works; the loop only runs while pieces are alive. */
 {
   const canvas = document.getElementById('confetti');
@@ -86,13 +86,9 @@
   document.addEventListener('click', e => {
     if (NM.still()) return;                                           // PAUSE or reduced motion
     if (e.target.closest('input, textarea, select, label')) return;   // not while filling the form
-    let x = e.clientX, y = e.clientY;
-    if (!e.detail) {                                                  // keyboard "click": burst from the control
-      const r = e.target.getBoundingClientRect();
-      x = r.left + r.width / 2;
-      y = r.top + r.height / 2;
-    }
-    burst(x, y);
+    if (e.target.closest('a, button, summary')) return;               // nor on links and buttons (pills, arrows, tabs, Q&A)
+    if (!e.detail) return;                                            // keyboard or script clicks have no point to burst from
+    burst(e.clientX, e.clientY);
   });
   addEventListener('resize', () => { if (W) resize(); });
 }

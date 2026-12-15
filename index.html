@@ -4,10 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NOMAD.</title>
-<meta name="claude:search" content="A concept landing page for NOMAD., a social network where a clay-figure avatar that looks like you walks around your profile, posts for you and greets new friends. Canvas animations show a sliding line-up of characters, two avatars following each other, a selfie turning into a character, and feed scenes that change as you scroll; a skateboarding character rides a slope at the foot of each section and jumps to the next one as you scroll; clicking anywhere bursts confetti. Sage-green, playful clay-toy style, in Korean; like a product launch site for an avatar SNS app.">
 <meta name="description" content="나를 닮은 클레이 캐릭터가 대신 걷고, 올리고, 인사하는 SNS — NOMAD. 컨셉 데모 페이지.">
 <meta name="theme-color" content="#e6e9e2">
+<link rel="canonical" href="https://lostinyou4.github.io/walk_claude/">
+<!-- link previews (KakaoTalk, Facebook, X, Slack, …): these need absolute URLs; assets/og.jpg is 1200×630 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NOMAD.">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:url" content="https://lostinyou4.github.io/walk_claude/">
+<meta property="og:title" content="NOMAD. — 나를 닮은 캐릭터가 걷는 SNS">
+<meta property="og:description" content="피드를 넘기지 말고, 같이 걸어요. 나를 닮은 클레이 캐릭터가 대신 걷고, 올리고, 인사하는 SNS 컨셉 데모.">
+<meta property="og:image" content="https://lostinyou4.github.io/walk_claude/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="커다란 NOMAD. 글자 앞에 나란히 선 클레이 캐릭터 네 명">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%236f5b9a'/%3E%3Ctext x='16' y='23' font-family='Arial' font-weight='700' font-size='19' text-anchor='middle' fill='%23fff'%3EN%3C/text%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
@@ -28,8 +41,8 @@
 <header class="header">
   <a class="brand" href="#top">NOMAD<span>.</span><small>나를 닮은 캐릭터가 걷는 SNS</small></a>
   <nav class="header-nav" aria-label="바로가기">
-    <a class="pill" href="#feed"><i class="dot dot-mustard" aria-hidden="true"></i>미리 둘러보기</a>
-    <a class="pill" href="#join"><i class="dot" aria-hidden="true"></i>사전 신청하기</a>
+    <a class="pill" href="#feed" data-goatcounter-click="header-feed"><i class="dot dot-mustard" aria-hidden="true"></i>미리 둘러보기</a>
+    <a class="pill" href="#join" data-goatcounter-click="header-join"><i class="dot" aria-hidden="true"></i>사전 신청하기</a>
   </nav>
 </header>
 
@@ -72,7 +85,7 @@
         <h2><span>스크롤 말고,</span><span>산책처럼.</span></h2>
         <p>사진과 글만 쌓이는 피드 대신, <span class="hl">나를 닮은 캐릭터가 걸어 다니는 프로필</span>. <br>친구의 캐릭터와 마주치면 인사하고, 마음이 맞으면 <span class="hl">그 자리에서 맞팔로우</span>. <br>오늘 무엇을 했는지, 요즘 무엇을 좋아하는지 <span class="hl">캐릭터가 대신 이야기해 줘요</span>.</p>
         <p class="intro-note">프로필 링크 하나면 충분해요. <br>다른 SNS 소개란에 붙여 두면, 나를 찾아온 사람에게 캐릭터가 먼저 인사합니다.</p>
-        <a class="pill pill-white" href="#feed"><i class="dot" aria-hidden="true"></i>피드 미리 보기</a>
+        <a class="pill pill-white" href="#feed" data-goatcounter-click="intro-feed"><i class="dot" aria-hidden="true"></i>피드 미리 보기</a>
       </div>
       <div class="intro-visual">
         <canvas id="follow" role="img" aria-label="두 캐릭터가 걸어와 인사하고, 프로필 카드와 하트를 주고받은 뒤 서로 팔로우하는 애니메이션"></canvas>
@@ -223,14 +236,14 @@
           <label class="choice"><input type="radio" name="use" value="브랜드·가게">브랜드·가게</label>
         </fieldset>
         <label>한마디<textarea name="note" rows="4" placeholder="만들고 싶은 캐릭터를 자유롭게 적어 주세요"></textarea></label>
-        <button class="submit" type="submit">입력 내용 확인</button>
+        <button class="submit" type="submit" data-goatcounter-click="join-check">입력 내용 확인</button>
       </form>
       <div id="join-confirm" hidden>
         <h3 tabindex="-1">이대로 신청할까요?</h3>
         <dl></dl>
         <div class="join-actions">
           <button type="button" class="ghost" id="join-edit">수정하기</button>
-          <button type="button" class="submit" id="join-send">사전 신청하기</button>
+          <button type="button" class="submit" id="join-send" data-goatcounter-click="join-send">사전 신청하기</button>
         </div>
       </div>
       <div id="join-done" hidden>
@@ -260,5 +273,6 @@
 <script src="js/main.js"></script>
 <script src="js/skate-route.js"></script>
 <script src="js/confetti.js"></script>
+<script src="js/stats.js"></script>
 </body>
 </html>
