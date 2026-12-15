@@ -26,7 +26,7 @@
 ```
 index.html          페이지 마크업, 링크 미리보기(og) 태그
 css/style.css       스타일 전부 (라이트·다크 모드, 900px / 700px / 480px 구간)
-js/                 장면별 스크립트 (위 표 참고), stats.js 방문 통계
+js/                 장면별 스크립트 (위 표 참고)
 assets/*.webp       누끼 딴 캐릭터 이미지
 assets/manifest.js  이미지 크기와 눈 위치 (깜빡임용) — tools/cutout.py가 만들어요
 assets/og.jpg       링크 공유 미리보기 이미지 (1200×630)
@@ -54,13 +54,6 @@ python -m http.server 8765
 | `css/style.css` | `--shade` | 슬라이더 흐림 색. `var(--bg)`는 투명처럼, `light-dark(#00000033,#00000099)`는 어둡게 |
 | `js/skate-route.js` | `ROAD` | 경사로 길 모양: `'dash'` 점선 / `'brick'` 벽돌 |
 | `js/skate-route.js` | `PERSP` | 점선 원근감. `{ far: 1, near: 1 }`은 평행, `{ far: .4, near: 1.3 }`은 원근 |
-| `js/stats.js` | `CODE` | GoatCounter 사이트 코드. 비어 있으면 통계 꺼짐 |
-
-## 방문 통계
-
-[GoatCounter](https://www.goatcounter.com)를 써요. 쿠키나 개인정보를 쓰지 않아서 동의 배너가 필요 없어요.
-무료로 가입한 뒤, 받은 사이트 코드를 `js/stats.js`의 `CODE`에 넣으면 켜져요. 공개된 https 사이트만 세고, 로컬 서버 방문은 세지 않아요.
-방문 수와 함께 `data-goatcounter-click`이 붙은 버튼(사전 신청 링크, 확인·신청 버튼)이 몇 번 눌렸는지도 세요.
 
 ## 글꼴
 
