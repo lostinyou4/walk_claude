@@ -6,6 +6,11 @@ COLOUR  sage-grey ground, charcoal ink, white cards; lavender from the beanie as
 TYPE    Outfit for the big Latin words, Pretendard for Korean; giant NOMAD. behind the cast
 LAYOUT  full-bleed hero → alternating bands to 1240px → dark sign-up band; stacks under 900 / 700px
 */
+/* self-hosted fonts, cut down to the characters the page uses (tools/subset-fonts.py; run it again after adding
+   text). NOMAD Sans is a subset of Pretendard, renamed as its licence asks. Typed text in the form can hold any
+   character, so main.js loads the full Pretendard Variable from the CDN when a form field first gets focus. */
+@font-face{font-family:Outfit;src:url(../fonts/outfit.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"NOMAD Sans";src:url(../fonts/nomad-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
 :root{
   color-scheme:light dark;
   --bg:light-dark(#e6e9e2,#151816);
@@ -29,7 +34,7 @@ LAYOUT  full-bleed hero → alternating bands to 1240px → dark sign-up band; s
   --brick-3:light-dark(#dddad4,#2d2c29);
   --brick-4:light-dark(#d1d4d2,#282b2c);
   --dark:#121513;
-  --font:Outfit,"Pretendard Variable",Pretendard,system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --font:Outfit,"NOMAD Sans","Pretendard Variable",Pretendard,system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
   --pad:max(5vw,20px);
 }
 :root[data-theme=light]{color-scheme:light}

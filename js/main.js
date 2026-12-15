@@ -93,6 +93,15 @@
 
   /* sign-up: fill → confirm → done (demo: nothing leaves the page) */
   const form = $('#join-form'), confirmBox = $('#join-confirm'), doneBox = $('#join-done');
+
+  /* the page's own font only holds the characters the page uses (see css/style.css), so before anyone types, fetch
+     the full Pretendard — split by Unicode range, the browser downloads just the pieces the typed text needs */
+  form.addEventListener('focusin', () => {
+    const css = document.createElement('link');
+    css.rel = 'stylesheet';
+    css.href = 'https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css';
+    document.head.append(css);
+  }, { once: true });
   form.addEventListener('submit', e => {
     e.preventDefault();
     if (!form.reportValidity()) return;

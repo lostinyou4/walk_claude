@@ -10,3 +10,6 @@ __pycache__/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# full source fonts for tools/subset-fonts.py (downloaded on demand)
+tools/.font-src/

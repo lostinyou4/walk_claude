@@ -215,7 +215,7 @@ window.NM = (() => {
   new MutationObserver(themeChanged).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', themeChanged);
 
-  const font = (weight, size) => `${weight} ${size}px Outfit, "Pretendard Variable", Pretendard, system-ui, sans-serif`;
+  const font = (weight, size) => `${weight} ${size}px Outfit, "NOMAD Sans", "Pretendard Variable", Pretendard, system-ui, sans-serif`;
 
   const PILL = '#6f5b9a';   // lavender fill that keeps white text readable in both themes
 
